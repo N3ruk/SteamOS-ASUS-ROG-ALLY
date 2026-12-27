@@ -98,6 +98,51 @@ class LiveQueue {
 }
 
 let setter;
+// Steam's performance UI now uses a private, unexported protobuf helper.
+// Only enable this fallback after verifying the field and bridge on the running client.
+const tdpKey = "steamos_tdp_limit_enabled";
+const steamChunk = "/chunk~5ad53110ba.js";
+let checkedBridge;
+let checkingBridge;
+function prepareBridge() {
+    if (checkingBridge)
+        return checkingBridge;
+    if (typeof location === "undefined" || location.origin !== "https://steamloopback.host")
+        return Promise.resolve();
+    const resource = performance.getEntriesByType("resource").find(entry => {
+        const url = new URL(entry.name);
+        return url.origin === location.origin && url.pathname === steamChunk;
+    });
+    if (!resource)
+        return Promise.resolve();
+    const url = resource.name;
+    const settings = globalThis.SteamClient?.Settings;
+    if (typeof settings?.SetSetting !== "function")
+        return Promise.resolve();
+    const send = settings.SetSetting.bind(settings);
+    checkingBridge = (async () => {
+        const response = await fetch(url, { redirect: "error", cache: "force-cache" });
+        if (!response.ok)
+            return;
+        const source = await response.text();
+        if (!/steamos_tdp_limit_enabled:\{n:22001,br:\w+\.readBool,bw:\w+\.writeBool\}/.test(source) ||
+            !/serializeBinaryToWriter\([^;]+;let \w+=\w+\.getResultBase64String\(\);return SteamClient\.Settings\.SetSetting\(\w+\)/.test(source))
+            return;
+        checkedBridge = (key, value) => {
+            if (key !== tdpKey || typeof value !== "boolean")
+                throw new Error("Ajuste de Steam no admitido.");
+            let tag = 22001 * 8;
+            const bytes = [];
+            while (tag > 127) {
+                bytes.push((tag & 127) | 128);
+                tag >>>= 7;
+            }
+            bytes.push(tag, Number(value));
+            return send(btoa(String.fromCharCode(...bytes)));
+        };
+    })().catch(() => { });
+    return checkingBridge;
+}
 function store() {
     return globalThis.settingsStore;
 }
@@ -123,14 +168,26 @@ function nativeTdpEnabled() {
     const value = store()?.clientSettings?.steamos_tdp_limit_enabled;
     return typeof value === "boolean" ? value : null;
 }
-function nativeTdpAvailable() { return nativeTdpEnabled() !== null && !!resolveSetter(); }
+function nativeTdpAvailable() {
+    if (nativeTdpEnabled() === null)
+        return false;
+    if (resolveSetter() || checkedBridge)
+        return true;
+    void prepareBridge();
+    return false;
+}
 function nativeTdpKey() {
     return JSON.stringify({ enabled: nativeTdpEnabled(), limit: store()?.clientSettings?.steamos_tdp_limit ?? null });
 }
 async function setNativeTdp(enabled, allowed = () => true) {
     if (!allowed())
         throw new Error("Sesión en transición; no se cambia el TDP nativo.");
-    const update = resolveSetter();
+    const legacy = resolveSetter();
+    if (!legacy && !checkedBridge)
+        await prepareBridge();
+    if (!allowed())
+        throw new Error("Sesión en transición; no se cambia el TDP nativo.");
+    const update = legacy || checkedBridge;
     if (!update || nativeTdpEnabled() === null)
         throw new Error("Esta versión de Steam no expone su control TDP. Los controles de CPU siguen disponibles.");
     if (nativeTdpEnabled() === enabled)

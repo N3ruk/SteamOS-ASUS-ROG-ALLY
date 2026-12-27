@@ -20,7 +20,7 @@ Gaps >4 seconds restart the countdown; the attempt expires after 60 seconds. Man
 
 ## Install, update and remove
 
-`Ally-Power-Decky-1.2.zip` contains a `.run` installer and, inside, the **native Decky ZIP 1.2**, sources/licenses. The outer ZIP is not installed directly into Decky. Extract with `--extract sources` and use the ZIP under `sources/payloads/` for manual installation. Local API checked with Loader 3.3.0; system `python3-aiohttp` required, not automatically installed. Native Decky ZIP installation remains an alternative.
+`Ally-Power-Decky-1.2.1.zip` contains a `.run` installer and, inside, the **native Decky ZIP 1.2.1**, sources/licenses. The outer ZIP is not installed directly into Decky. Extract with `--extract sources` and use the ZIP under `sources/payloads/` for manual installation. Local API checked with Loader 3.3.0; system `python3-aiohttp` required, not automatically installed. Native Decky ZIP installation remains an alternative.
 
 ZIP hash, in-memory local authorization, exact request, registered version and backend response are checked. No tokens printed or Steam restarts. Existing versions must be inactive without pending recovery; a backup ZIP is made first. See [recovery](INSTALLATION.md). Remove through Decky plugin settings; restore backup ZIPs only after releasing hardware control.
 

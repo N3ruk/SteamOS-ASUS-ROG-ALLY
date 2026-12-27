@@ -22,7 +22,7 @@ Huecos de pulsos >4 s reinician la cuenta y el intento caduca a los 60 s. Edici�
 
 ## Instalar / actualizar / quitar
 
-Paquete individual: `Ally-Power-Decky-1.2.zip`. Contiene instalador `.run` y dentro el **ZIP nativo Decky 1.2**, fuentes y licencias. El ZIP exterior no se instala directamente en Decky: usa el que se encuentra en `payloads/` tras extraer el `.run` con `--extract fuentes`. La API local de Decky se verificó con Loader 3.3.0. Se requiere `python3-aiohttp` del sistema; no se instala automáticamente. La instalación oficial/manual desde ZIP en Decky sigue siendo una alternativa si cambia su API local.
+Paquete individual: `Ally-Power-Decky-1.2.1.zip`. Contiene instalador `.run` y dentro el **ZIP nativo Decky 1.2.1**, fuentes y licencias. El ZIP exterior no se instala directamente en Decky: usa el que se encuentra en `payloads/` tras extraer el `.run` con `--extract fuentes`. La API local de Decky se verificó con Loader 3.3.0. Se requiere `python3-aiohttp` del sistema; no se instala automáticamente. La instalación oficial/manual desde ZIP en Decky sigue siendo una alternativa si cambia su API local.
 
 Se verifica hash del ZIP, autorización local en memoria, solicitud de instalación exacta, versión registrada y respuesta del backend. No se imprime el token ni se reinicia Steam. Antes de actualizar una versión existente se comprueba que no controle hardware ni tenga recuperación pendiente y se guarda un ZIP de la instalación; véase [recuperación](INSTALLATION.md).
 

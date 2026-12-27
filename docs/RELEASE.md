@@ -1,21 +1,9 @@
-# SteamOS ASUS ROG ALLY 1.3
+# SteamOS ASUS ROG ALLY 1.4
 
-[Español](es/RELEASE.md)
+- **Ally Power for Decky 1.2.1** restores TDP control with the Steam client shipped with SteamOS 3.9.10.
+- The **1.4 centralized installer** includes the corrected plugin.
 
-This release adds **Video Output ALLY for DOCKs 1.0** to the ASUS ROG Ally application/plugin collection.
+## Español
 
-## New video plugin
-
-- Gaming display selection from QAM in a video-only interface.
-- Internal display labeled **ASUS ALLY**; external displays use saved labels or manufacturer/model.
-- EDID identity recognizes a monitor even when its connector number changes.
-- Configured video preference recovery after Gaming start/resume, with stabilization delay and priority for manual selection.
-- Gamescope/DRM output verification and rollback of own changes if selection fails.
-
-## Installer integration
-
-- New individual `Video-Output-ALLY-for-DOCKs-1.0.zip`.
-- New optional component in the centralized **1.3** installer.
-- Decky installation with previous-version backup and package/backend checks.
-
-[Features, requirements and installation](video-output-ally.md).
+- **Ally Power para Decky 1.2.1** recupera el control del TDP con el cliente de Steam de SteamOS 3.9.10.
+- El **instalador centralizado 1.4** incluye el plugin corregido.

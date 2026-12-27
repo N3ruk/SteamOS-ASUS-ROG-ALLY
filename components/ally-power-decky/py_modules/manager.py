@@ -317,7 +317,7 @@ class Manager:
             fresh.update(competitors=competitors(rows), gaming=in_gaming(rows))
         owned = bool(self.proc and self.proc.returncode is None)
         fresh.update(active=owned, desktop_busy=not owned and await asyncio.to_thread(lock_busy),
-                     error=self.error, version='1.2', session_ready=self.session.ready,
+                     error=self.error, version='1.2.1', session_ready=self.session.ready,
                      session_lease=self.session.token, recovery_arch='session-lease-v2-recovery',
                      loader_eof_guard=self.loader_eof_guard,
                      cpu_sleep_guard=self.sleep_guard.fd is not None,

@@ -23,7 +23,7 @@ CATALOG = {
         'description': 'Control manual de TDP, SMT, núcleos e hilos en escritorio. No necesita PowerTools. Requiere cerrar Ally Power si ya está abierto y autorización del sistema al instalar.',
         'requirements': 'Solo Ally/Ally X RC71L/RC72LA con Ryzen Z1/Z1 Extreme, SteamOS x86_64. Python GTK4 y pkexec.'},
     'ally-power-decky': {
-        'name': 'Ally Power — Decky Gaming', 'version': '1.2',
+        'name': 'Ally Power — Decky Gaming', 'version': '1.2.1',
         'description': 'Plugin para Gaming: cambios en tiempo real; TDP del plugin solo al activar «TDP de Steam desactivado». SMT independiente; preparación CPU antes de dormir y recuperación optativa tras 10 segundos de Gaming estable. No añade botones Aplicar, Liberar ni Restaurar.',
         'requirements': 'Mismo hardware que Ally Power; Decky instalado y activo, API local compatible y python3-aiohttp. No instala Decky.'},
     'ally-rgb': {
@@ -41,7 +41,7 @@ CATALOG = {
 }
 PAYLOADS = {
     'ally-power': 'Ally-Power-1.0.0-SteamOS-x86_64.run',
-    'ally-power-decky': 'Ally-Power-Decky-1.2.zip',
+    'ally-power-decky': 'Ally-Power-Decky-1.2.1.zip',
     'ally-rgb': 'ALLY-RGB-1.2.zip',
     'video-output-ally': 'Video-Output-ALLY-for-DOCKs-1.0.zip',
     'bluetooth-trust-manager': 'Confianza-Bluetooth-1.0.0-SteamOS.run',
